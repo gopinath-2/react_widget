@@ -1,0 +1,623 @@
+/* Widget Component Styles */
+.widget {
+  padding: 2em;
+}
+
+.widget h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+  margin-bottom: 1em;
+}
+
+.widget .card {
+  padding: 2em;
+  margin-bottom: 1em;
+}
+
+.widget .read-the-docs {
+  color: #888;
+}
+
+/* Circular Image Container */
+.circular-image-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid #646cff;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: #ffffff;
+}
+
+/* Image inside the circle */
+.circular-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* Hover Effects */
+.circular-image-container:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.circular-image-container:hover .circular-image {
+  transform: scale(1.05);
+}
+
+/* Hover Overlay */
+.hover-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 50%;
+}
+
+.circular-image-container:hover .hover-overlay {
+  opacity: 1;
+}
+
+.hover-text {
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Pulse Animation */
+.circular-image-container::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border-radius: 50%;
+  background: rgba(100, 108, 255, 0.3);
+  animation: pulse 2s infinite;
+  z-index: -1;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+}
+
+/* Alternative positioning classes */
+.circular-image-container.position-top-right {
+  top: 20px;
+  right: 20px;
+  bottom: auto;
+}
+
+.circular-image-container.position-bottom-left {
+  bottom: 20px;
+  left: 20px;
+  right: auto;
+}
+
+.circular-image-container.position-top-left {
+  top: 20px;
+  left: 20px;
+  right: auto;
+  bottom: auto;
+}
+
+/* Chatbot Modal Overlay */
+.chatbot-overlay {
+  position: fixed;
+  bottom: 110px;
+  right: 20px;
+  z-index: 10000;
+  animation: slideUpRight 0.3s ease;
+}
+
+/* Chatbot Modal */
+.chatbot-modal {
+  background: white;
+  border-radius: 16px;
+  width: 550px;
+  max-width: 90vw;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUpRight 0.3s ease;
+}
+
+/* Header */
+.chatbot-header {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: white;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chatbot-header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chatbot-header-image {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  object-fit: cover;
+}
+
+.chatbot-header-text h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.chatbot-header-text p {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.chatbot-close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  line-height: 1;
+}
+
+.chatbot-close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Content */
+.chatbot-content {
+  padding: 24px 20px;
+  text-align: center;
+  background: #f8fafc;
+}
+
+.chatbot-video-container {
+  position: relative;
+  background: #e2e8f0;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  aspect-ratio: 16/10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chatbot-main-image {
+  width: 100%;
+  height: 100%;
+  /* object-fit: cover; */
+}
+
+.chatbot-mute-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.chatbot-mute-btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* Start Conversation Button */
+.start-conversation-btn {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: fit-content;
+}
+
+.start-conversation-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+}
+
+.start-conversation-btn:active {
+  transform: translateY(0);
+}
+
+/* Animation for bottom-right positioning */
+@keyframes slideUpRight {
+  from {
+    opacity: 0;
+    transform: translateY(20px) translateX(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+  }
+}
+
+/* Video call styles */
+.video-card {
+  width: 100%;
+  height: 400px;
+  /* height: 100%; */
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.video-card.maximized {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10001;
+  border-radius: 0;
+}
+
+.call-video-container {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 50px);
+  background: #000;
+}
+
+.call-timer {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  color: white;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.call-timer span {
+  font-size: 11px;
+  opacity: 0.9;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.waiting-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.waiting-content {
+  text-align: center;
+  color: white;
+}
+
+.waiting-content i {
+  margin-bottom: 10px;
+}
+
+.remote-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.local-video-overlay {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 140px;
+  height: 105px;
+  border-radius: 12px;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  object-fit: cover;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Modern circular control buttons */
+.mute-btn-controls {
+  position: absolute;
+  top: 20px;
+  right: 70px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #374151;
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.mute-btn-controls:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1.05);
+}
+
+.mute-btn-controls.muted {
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+}
+
+.maximize-btn {
+  position: absolute;
+  top: 20px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #374151;
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.maximize-btn:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1.05);
+}
+
+.maximize-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.controls-vertical {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 10;
+}
+
+.controls-vertical button {
+  background: rgba(255, 255, 255, 0.9);
+  color: #374151;
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.controls-vertical button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.controls-vertical button.off {
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+}
+
+.controls-vertical button.off:hover {
+  background: rgba(239, 68, 68, 1);
+  transform: scale(1.05);
+}
+
+/* Leave button styling */
+.leave-btn {
+  /* position: absolute;
+  bottom: 0;
+  left: 0; */
+  width: fit-content;
+  /* height: 50px; */
+  background: #dc2626;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 1%;
+  /* margin-bottom: 2%; */
+}
+
+.leave-btn:hover {
+  background: #b91c1c;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .circular-image-container {
+    bottom: 15px;
+    right: 15px;
+    width: 60px;
+    height: 60px;
+    border-width: 2px;
+  }
+
+  .hover-text {
+    font-size: 10px;
+  }
+
+  .chatbot-overlay {
+    bottom: 90px;
+    right: 10px;
+    left: 10px;
+  }
+
+  .chatbot-modal {
+    width: 100%;
+    max-width: none;
+  }
+
+  .chatbot-header {
+    padding: 14px 16px;
+  }
+
+  .chatbot-content {
+    padding: 20px 16px;
+  }
+
+  .chatbot-header-image {
+    width: 36px;
+    height: 36px;
+  }
+
+  .chatbot-header-text h3 {
+    font-size: 15px;
+  }
+
+  .chatbot-header-text p {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .circular-image-container {
+    bottom: 10px;
+    right: 10px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .hover-text {
+    font-size: 9px;
+  }
+
+  .chatbot-overlay {
+    bottom: 80px;
+    right: 5px;
+    left: 5px;
+  }
+
+  .mute-btn-controls,
+  .maximize-btn,
+  .controls-vertical button {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .controls-vertical {
+    left: 15px;
+    bottom: 15px;
+    gap: 10px;
+  }
+
+  .call-timer {
+    top: 15px;
+    left: 15px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .local-video-overlay {
+    bottom: 15px;
+    right: 15px;
+    width: 120px;
+    height: 90px;
+  }
+
+  .mute-btn-controls {
+    right: 60px;
+  }
+}
+
+/* Disable hover effects on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .circular-image-container:hover {
+    transform: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .circular-image-container:hover .circular-image {
+    transform: none;
+  }
+
+  .circular-image-container:hover .hover-overlay {
+    opacity: 0;
+  }
+}
+.displayNone {
+  display: none;
+}
